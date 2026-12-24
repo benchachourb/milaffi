@@ -34,12 +34,21 @@ export function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
+/** Applies a change that spreads over the page like ink, from the pressed button. */
+function spread(from, change) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+  const root = document.documentElement, box = from.getBoundingClientRect();
+  root.style.setProperty('--x', `${box.x + box.width / 2}px`); root.style.setProperty('--y', `${box.y + box.height / 2}px`);
+  root.classList.add('ink');
+  document.startViewTransition(change).finished.finally(() => root.classList.remove('ink'));
+}
+
 /** texts: { ar: {...}, en: {...} }. Fills [data-t] elements, then calls render(t, lang) at start and on every change. */
 export function start(texts, render, home = '../') {
   let lang = store.get('lang', 'ar') === 'en' ? 'en' : 'ar';
   let theme = store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') === 'light' ? 'light' : 'dark'; // the device decides until the visitor does
   const langButton = el('button', { type: 'button', onclick: () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); apply(); } });
-  const themeButton = el('button', { type: 'button', onclick: () => { theme = theme === 'dark' ? 'light' : 'dark'; store.set('theme', theme); apply(); } });
+  const themeButton = el('button', { type: 'button', onclick: () => { theme = theme === 'dark' ? 'light' : 'dark'; store.set('theme', theme); spread(themeButton, apply); } });
   const title = el('span');
   const back = home && el('a', { href: home });
   $('header.bar').append(el('strong', {}, el('img', { src: 'assets/icon.svg', alt: '', width: 28, height: 28 }), title), back || '', langButton, themeButton);

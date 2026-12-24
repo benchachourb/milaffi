@@ -19,7 +19,7 @@ input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=radio])
 button,.button{cursor:pointer;font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover:not(:disabled),.button:hover{border-color:var(--brand)}
 button,.button,.card,.frame,a{transition:background-color .12s,border-color .12s,color .12s}
-button:active:not(:disabled),.button:active{background:var(--soft);translate:0 1px}
+button:active:not(:disabled),.button:active{background:var(--soft)}
 button:disabled{background:var(--page);color:var(--muted);cursor:not-allowed}
 .primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .primary:hover:not(:disabled),.primary:active:not(:disabled){background:var(--brand-press)}
@@ -40,5 +40,12 @@ dialog[open]{animation:rise .2s ease-out}@keyframes rise{from{opacity:0;transfor
 .bar strong{margin-inline-end:auto;font-size:1.12rem;display:flex;align-items:center;gap:12px}.bar img{display:block;width:28px;height:28px}.bar a{white-space:nowrap;color:var(--muted);text-decoration:none;padding-block:8px}.bar a:hover{color:var(--brand)}.bar button{background:transparent}
 .app{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,48px) 64px;display:grid;gap:24px}.app>*{min-width:0}
 .table{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.88rem}
+/* Press, icon change, folding, drop area and error shake follow the timings of transitions.dev (Jakub Antalik). */
+button,.button{transition:background-color .12s,border-color .12s,color .12s,scale .15s cubic-bezier(.22,1,.36,1)}button:active:not(:disabled),.button:active{scale:.97;transition-duration:.08s}
+.bar button .icon{animation:turn .25s ease-in-out}@keyframes turn{from{opacity:0;transform:scale(.25) rotate(-45deg)}}
+:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;opacity:0;transition:height .25s cubic-bezier(.22,1,.36,1),opacity .25s,content-visibility .25s allow-discrete}details[open]::details-content{height:auto;opacity:1}
+.drop{transition:scale .15s,border-color .15s,background-color .15s}.drop.over{scale:1.01}.drop.over .icon{translate:0 -3px}.drop .icon{transition:translate .15s}
+[role=alert].bad:not(:empty),.wrong{animation:shake .32s cubic-bezier(.22,1,.36,1)}@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+html.ink::view-transition-old(root){animation:none}html.ink::view-transition-new(root){animation:ink .5s cubic-bezier(.22,1,.36,1);mix-blend-mode:normal}@keyframes ink{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:480px){.bar{gap:8px}.bar strong{gap:8px}.bar img{width:24px;height:24px}.bar button{padding-inline:12px}}
