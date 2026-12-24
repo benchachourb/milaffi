@@ -57,7 +57,7 @@ export function start(texts, render, home = '../') {
     Object.assign(document.documentElement, { lang, dir: lang === 'ar' ? 'rtl' : 'ltr' });
     document.documentElement.dataset.theme = theme;
     const tint = $('meta[name=theme-color]');
-    if (tint) tint.content = theme === 'dark' ? '#11141c' : '#f4f1e8';
+    if (tint) tint.content = theme === 'dark' ? '#101513' : '#f6f8f6';
     title.textContent = t.title;
     if (home) { document.title = t.title; back.textContent = lang === 'ar' ? 'كل المشاريع' : 'All projects'; }
     langButton.textContent = lang === 'ar' ? 'English' : 'العربية';

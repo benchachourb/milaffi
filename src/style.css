@@ -1,4 +1,4 @@
-/* Hallmark · redesign: full · scope: app · tokens in ../assets/base.css */
+/* Tokens in ../assets/base.css */
 .app{max-width:960px}.drop .row{justify-content:center}
 .drop{display:grid;gap:16px;justify-items:center;text-align:center;border:2px dashed var(--line);padding:32px 20px}.drop.over{border-color:var(--brand);background:var(--soft)}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;list-style:none;padding:0}

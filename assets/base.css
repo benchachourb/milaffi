@@ -1,22 +1,21 @@
-/* Hallmark · redesign: full · scope: app · shape: app screen · direction: custom "exam paper" · accent: pen blue · brand face kept: IBM Plex Sans Arabic */
-/* This file and base.js are the design system, identical in the site and every app.
-   One accent (pen blue), one filled button per screen, one radius (--r), spacing in steps of 4px,
-   text sizes .88 / 1 / 1.12 / 1.5 / 2rem, the red margin marks the one thing to read first. Icons: 24px grid, 2px line. */
-@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);unicode-range:U+0000-05FF,U+2000-22FF}
-@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-05FF,U+2000-22FF}
-:root{color-scheme:light;--page:#f4f1e8;--surface:#fdfbf5;--sheet:#fdfbf5;--line:#d9d3c2;--text:#1c2130;--muted:#565c6b;--brand:#1f45b8;--brand-press:#17368f;--on-brand:#fdfbf5;--soft:#e7ebf7;--margin:#c4453a;--good:#1d6b3a;--bad:#a92c22;--warn:#7d5200;--series:#1f45b8;--veil:#1c2130b3;--qr:#fff;--font:Plex,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--r:8px}
-:root:not([data-theme=light]){color-scheme:dark;--page:#11141c;--surface:#181c26;--sheet:#181c26;--line:#303646;--text:#ece8dc;--muted:#a7abb8;--brand:#93adff;--brand-press:#b4c6ff;--on-brand:#10152a;--soft:#222a42;--margin:#e0766c;--good:#6cca8c;--bad:#ff9387;--warn:#e8b465;--series:#93adff;--veil:#05070ccc}
+/* The design system, identical in the site and every app. Its world is the corner shop: white walls, a green awning, a saffron marker.
+   One accent (shutter green), one filled button per screen, spacing in steps of 4px, text sizes .88 / 1 / 1.12 / 1.5 / 2rem,
+   weights 400, 500 and 600, controls --r and cards --card. Icons: 24px grid, 1.75px line.
+   Reviewed with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
+@font-face{font-family:Readex;font-weight:160 700;font-display:swap;src:url(fonts/readex-pro-arabic.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Readex;font-weight:160 700;font-display:swap;src:url(fonts/readex-pro-latin.woff2);unicode-range:U+0000-05FF,U+2000-22FF}
+:root{color-scheme:light;--page:#f6f8f6;--surface:#fff;--sheet:#fff;--line:#dde4df;--text:#14211b;--muted:#55635b;--brand:#0d6847;--brand-press:#094d34;--on-brand:#fff;--soft:#e2f0e8;--mark:#ffc857;--good:#1a7040;--bad:#b3261e;--warn:#805300;--series:#0d6847;--veil:#14211ba6;--qr:#fff;--font:Readex,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--r:10px;--card:16px;--lift:0 1px 2px #14211b0d}
+:root:not([data-theme=light]){color-scheme:dark;--page:#101513;--surface:#181f1b;--sheet:#181f1b;--line:#2c3630;--text:#ecf1ed;--muted:#a3afa8;--brand:#62d2a2;--brand-press:#8ae2bd;--on-brand:#06281a;--soft:#1d3428;--mark:#8a6510;--good:#6fd095;--bad:#ff9a8f;--warn:#e8b465;--series:#62d2a2;--veil:#050807cc;--lift:none}
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}html:not([data-theme]) body{visibility:hidden}
 body{font:16px/1.7 var(--font);background:var(--page);color:var(--text)}
-h1,h2,h3{line-height:1.35;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1,h2,h3{font-weight:600;line-height:1.4;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+b,strong{font-weight:600}
 a{color:var(--brand)}
 button,input,select,textarea{font:inherit;color:inherit}
 button,.button,input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=radio]),select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 16px;min-height:44px}
 input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=radio]),select,textarea{width:100%;padding-inline:12px}
-button,.button{cursor:pointer;font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button,.button{cursor:pointer;font-weight:500;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover:not(:disabled),.button:hover{border-color:var(--brand)}
 button,.button,.card,.frame,a{transition:background-color .12s,border-color .12s,color .12s}
 button:active:not(:disabled),.button:active{background:var(--soft)}
@@ -25,16 +24,16 @@ button:disabled{background:var(--page);color:var(--muted);cursor:not-allowed}
 .primary:hover:not(:disabled),.primary:active:not(:disabled){background:var(--brand-press)}
 button[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color:var(--brand)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 label.button{position:relative}.button .hidden-input{position:absolute;inset:auto;width:1px!important;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}.button:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 .stack{display:grid;gap:12px}.stack>*{min-width:0}
-dialog{border:1px solid var(--line);border-radius:var(--r);padding:24px;max-height:94vh;margin:auto;background:var(--surface);color:var(--text)}dialog::backdrop{background:var(--veil)}
+dialog{border:1px solid var(--line);border-radius:var(--card);padding:24px;max-height:94vh;margin:auto;background:var(--surface);color:var(--text)}dialog::backdrop{background:var(--veil)}
 dialog[open]{animation:rise .2s ease-out}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.between{justify-content:space-between}
 .intro h1,.app>h1{font-size:clamp(1.5rem,4vw,2rem)}.intro{display:grid;gap:8px}.lead{font-size:1.12rem;text-wrap:pretty}
 .muted{color:var(--muted)}.small{font-size:.88rem}.bad{color:var(--bad)}
-.card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--card);box-shadow:var(--lift);padding:20px;min-width:0}
 .field{display:block}.field>span{display:block;color:var(--muted);font-size:.88rem;margin-bottom:4px}
 .bar{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px clamp(16px,4vw,48px);background:var(--page)}
 .bar strong{margin-inline-end:auto;font-size:1.12rem;display:flex;align-items:center;gap:12px}.bar img{display:block;width:28px;height:28px}.bar a{white-space:nowrap;color:var(--muted);text-decoration:none;padding-block:8px}.bar a:hover{color:var(--brand)}.bar button{background:transparent}
@@ -48,4 +47,4 @@ button,.button{transition:background-color .12s,border-color .12s,color .12s,sca
 [role=alert].bad:not(:empty),.wrong{animation:shake .32s cubic-bezier(.22,1,.36,1)}@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
 html.ink::view-transition-old(root){animation:none}html.ink::view-transition-new(root){animation:ink .5s cubic-bezier(.22,1,.36,1);mix-blend-mode:normal}@keyframes ink{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media(max-width:480px){.bar{gap:8px}.bar strong{gap:8px}.bar img{width:24px;height:24px}.bar button{padding-inline:12px}}
+@media(max-width:480px){.bar{gap:8px}.bar strong{gap:8px;font-size:1rem}.bar a{font-size:.88rem}.bar img{width:24px;height:24px}.bar button{padding-inline:10px;font-size:.88rem}}

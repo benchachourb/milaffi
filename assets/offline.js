@@ -1,7 +1,7 @@
 // Shared service worker. Each app's sw.js sets APP and FILES, then loads this file.
 /* global APP, FILES */
 const CACHE = `${APP.name}-${APP.version}`;
-const SHARED = ['base.css', 'base.js', 'motion.js', 'moves.js', 'image.js', 'icon.svg', ...['arabic-400', 'arabic-700', 'latin-400', 'latin-700'].map((f) => `fonts/ibm-plex-sans-arabic-${f}-normal.woff2`)].map((f) => `assets/${f}`);
+const SHARED = ['base.css', 'base.js', 'motion.js', 'moves.js', 'image.js', 'icon.svg', 'fonts/readex-pro-arabic.woff2', 'fonts/readex-pro-latin.woff2'].map((f) => `assets/${f}`);
 addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', ...FILES, ...SHARED])).then(() => skipWaiting())); });
 addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(`${APP.name}-`) && k !== CACHE).map((k) => caches.delete(k)))).then(() => clients.claim())); });
 addEventListener('fetch', (e) => {

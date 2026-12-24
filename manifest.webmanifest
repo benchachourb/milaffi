@@ -1,1 +1,1 @@
-{ "name": "ملفّي", "short_name": "ملفّي", "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#11141c", "theme_color": "#11141c", "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{ "name": "ملفّي", "short_name": "ملفّي", "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f6f8f6", "theme_color": "#0d6847", "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

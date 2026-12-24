@@ -3,13 +3,13 @@
 import { animate, inView, stagger } from './motion.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const ease = [0.2, 0.7, 0.2, 1];
+const ease = [0.22, 1, 0.36, 1];
 
 /** Nodes come in one after the other. */
 export function enter(nodes) {
   nodes = [...nodes];
   if (calm.matches || !nodes.length) return;
-  animate(nodes, { opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { duration: 0.35, delay: stagger(Math.min(0.05, 0.3 / nodes.length)), ease });
+  animate(nodes, { opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, { duration: 0.35, delay: stagger(Math.min(0.05, 0.3 / nodes.length)), ease });
 }
 
 /** Draws a line icon as a pen would. */
