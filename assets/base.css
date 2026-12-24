@@ -29,6 +29,8 @@ button[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color
 label.button{position:relative}.button .hidden-input{position:absolute;inset:auto;width:1px!important;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}.button:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 .stack{display:grid;gap:12px}.stack>*{min-width:0}
 dialog{border:1px solid var(--line);border-radius:var(--r);padding:24px;max-height:94vh;margin:auto;background:var(--surface);color:var(--text)}dialog::backdrop{background:var(--veil)}
+dialog[open]{animation:rise .2s ease-out}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.between{justify-content:space-between}
 .intro h1,.app>h1{font-size:clamp(1.5rem,4vw,2rem)}.intro{display:grid;gap:8px}.lead{font-size:1.12rem;text-wrap:pretty}
 .muted{color:var(--muted)}.small{font-size:.88rem}.bad{color:var(--bad)}
@@ -38,5 +40,5 @@ dialog{border:1px solid var(--line);border-radius:var(--r);padding:24px;max-heig
 .bar strong{margin-inline-end:auto;font-size:1.12rem;display:flex;align-items:center;gap:12px}.bar img{display:block;width:28px;height:28px}.bar a{white-space:nowrap;color:var(--muted);text-decoration:none;padding-block:8px}.bar a:hover{color:var(--brand)}.bar button{background:transparent}
 .app{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,48px) 64px;display:grid;gap:24px}.app>*{min-width:0}
 .table{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.88rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:480px){.bar{gap:8px}.bar strong{gap:8px}.bar img{width:24px;height:24px}.bar button{padding-inline:12px}}

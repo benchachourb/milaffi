@@ -1,3 +1,4 @@
+import { swap } from '../assets/moves.js';
 import { $, download, el, icon, start } from '../assets/base.js';
 import { clean, findCorners, sheetSize, straighten } from '../assets/image.js';
 import { fitSize, HARD_TO_READ, LEVELS, makePdf } from './pdf.js';
@@ -106,12 +107,14 @@ function editCorners(page) {
   dialog.showModal();
 }
 
+let keys = 0;
 function sheet(page, i) {
+  page.key ??= ++keys;
   const act = (name, label, onclick, disabled = false) => el('button', { type: 'button', title: label, 'aria-label': `${label} ${i + 1}`, onclick, disabled }, icon(name));
   const change = (fn) => () => { fn(); result = null; render(); };
   const view = canvasOf(1, 1), k = Math.min(1, 480 / Math.max(page.out.width, page.out.height));
   view.width = page.out.width * k; view.height = page.out.height * k; view.getContext('2d').drawImage(page.out, 0, 0, view.width, view.height);
-  return el('li', { className: 'card sheet' }, el('b', { textContent: i + 1 }), view,
+  return el('li', { className: 'card sheet', 'data-id': page.key }, el('b', { textContent: i + 1 }), view,
     el('select', { 'aria-label': `${t.mode} ${i + 1}`, onchange: (e) => { page.mode = e.target.value; develop(page); result = null; render(); } }, ['scan', 'ink', 'photo'].map((m) => el('option', { value: m, textContent: t[m], selected: m === page.mode }))),
     el('div', { className: 'row' }, act('crop', t.corners, () => editCorners(page)), act('rotate', t.rotate, change(() => { page.turn = (page.turn + 1) % 4; develop(page); })),
       act('up', t.earlier, change(() => { pages.splice(i - 1, 0, ...pages.splice(i, 1)); }), i === 0), act('down', t.later, change(() => { pages.splice(i + 1, 0, ...pages.splice(i, 1)); }), i === pages.length - 1), act('trash', t.remove, change(() => { pages.splice(i, 1); }))));
@@ -124,7 +127,7 @@ function choice(label, key, values) {
 
 function render() {
   const total = result?.files.reduce((s, f) => s + f.size, 0), canShare = result && navigator.canShare?.({ files: result.files });
-  $('#app').replaceChildren(...[
+  swap($('#app'), [
     el('div', { className: 'intro' }, el('h1', { textContent: t.heading }), el('p', { className: 'lead muted', textContent: t.intro })),
     el('section', { className: 'card drop', id: 'drop' }, el('div', { className: 'row' }, picker(t.camera, 'camera', !pages.length, { capture: 'environment' }), picker(t.choose, 'image', false, { multiple: true }), !pages.length && el('button', { type: 'button', textContent: t.sample, disabled: working, onclick: () => void sample() })), el('p', { className: 'muted small', textContent: working ? t.working : t.dropHint, role: 'status' })),
     failed.length > 0 && el('p', { className: 'bad', role: 'alert', textContent: `${t.unreadable} ${failed.join('، ')}. ${t.unreadableHelp}` }),
