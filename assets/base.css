@@ -1,13 +1,15 @@
 /* Hallmark · redesign: full · scope: app · shape: app screen · direction: custom "exam paper" · accent: pen blue · brand face kept: IBM Plex Sans Arabic */
-/* critique: one accent, one primary action per screen, rows before tiles, the question sheet carries a red margin */
+/* This file and base.js are the design system, identical in the site and every app.
+   One accent (pen blue), one filled button per screen, one radius (--r), spacing in steps of 4px,
+   text sizes .88 / 1 / 1.12 / 1.5 / 2rem, the red margin marks the one thing to read first. Icons: 24px grid, 2px line. */
 @font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2);unicode-range:U+0000-05FF,U+2000-22FF}
 @font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-05FF,U+2000-22FF}
-:root{color-scheme:light;--page:#f4f1e8;--surface:#fdfbf5;--sheet:#fdfbf5;--line:#d9d3c2;--text:#1c2130;--muted:#565c6b;--brand:#1f45b8;--brand-press:#17368f;--on-brand:#fdfbf5;--soft:#e7ebf7;--margin:#c4453a;--good:#1d6b3a;--bad:#a92c22;--warn:#7d5200;--series:#1f45b8;--veil:#1c2130b3;--font:Plex,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--r:8px}
+:root{color-scheme:light;--page:#f4f1e8;--surface:#fdfbf5;--sheet:#fdfbf5;--line:#d9d3c2;--text:#1c2130;--muted:#565c6b;--brand:#1f45b8;--brand-press:#17368f;--on-brand:#fdfbf5;--soft:#e7ebf7;--margin:#c4453a;--good:#1d6b3a;--bad:#a92c22;--warn:#7d5200;--series:#1f45b8;--veil:#1c2130b3;--qr:#fff;--font:Plex,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--r:8px}
 :root:not([data-theme=light]){color-scheme:dark;--page:#11141c;--surface:#181c26;--sheet:#181c26;--line:#303646;--text:#ece8dc;--muted:#a7abb8;--brand:#93adff;--brand-press:#b4c6ff;--on-brand:#10152a;--soft:#222a42;--margin:#e0766c;--good:#6cca8c;--bad:#ff9387;--warn:#e8b465;--series:#93adff;--veil:#05070ccc}
 *{box-sizing:border-box;margin:0}
-html,body{overflow-x:clip}
+html,body{overflow-x:clip}html:not([data-theme]) body{visibility:hidden}
 body{font:16px/1.7 var(--font);background:var(--page);color:var(--text)}
 h1,h2,h3{line-height:1.35;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 a{color:var(--brand)}
@@ -16,22 +18,25 @@ button,.button,input:not([type=checkbox]):not([type=range]):not([type=color]):no
 input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=radio]),select,textarea{width:100%;padding-inline:12px}
 button,.button{cursor:pointer;font-weight:700;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover:not(:disabled),.button:hover{border-color:var(--brand)}
-button:active:not(:disabled),.button:active{background:var(--soft)}
+button,.button,.card,.frame,a{transition:background-color .12s,border-color .12s,color .12s}
+button:active:not(:disabled),.button:active{background:var(--soft);translate:0 1px}
 button:disabled{background:var(--page);color:var(--muted);cursor:not-allowed}
-button[aria-pressed=true],.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
-button[aria-pressed=true]:active:not(:disabled),.primary:active:not(:disabled){background:var(--brand-press)}
+.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.primary:hover:not(:disabled),.primary:active:not(:disabled){background:var(--brand-press)}
+button[aria-pressed=true]{background:var(--soft);color:var(--brand);border-color:var(--brand)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 label.button{position:relative}.button .hidden-input{position:absolute;inset:auto;width:1px!important;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}.button:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 .stack{display:grid;gap:12px}.stack>*{min-width:0}
 dialog{border:1px solid var(--line);border-radius:var(--r);padding:24px;max-height:94vh;margin:auto;background:var(--surface);color:var(--text)}dialog::backdrop{background:var(--veil)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.between{justify-content:space-between}
+.intro h1,.app>h1{font-size:clamp(1.5rem,4vw,2rem)}.intro{display:grid;gap:8px}.lead{font-size:1.12rem;text-wrap:pretty}
 .muted{color:var(--muted)}.small{font-size:.88rem}.bad{color:var(--bad)}
 .card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
 .field{display:block}.field>span{display:block;color:var(--muted);font-size:.88rem;margin-bottom:4px}
 .bar{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px clamp(16px,4vw,48px);background:var(--page)}
-.bar strong{margin-inline-end:auto;font-size:1.25rem}.bar a{color:var(--muted);text-decoration:none}.bar button{background:transparent}
+.bar strong{margin-inline-end:auto;font-size:1.12rem;display:flex;align-items:center;gap:12px}.bar img{display:block;width:28px;height:28px}.bar a{white-space:nowrap;color:var(--muted);text-decoration:none;padding-block:8px}.bar a:hover{color:var(--brand)}.bar button{background:transparent}
 .app{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,48px) 64px;display:grid;gap:24px}.app>*{min-width:0}
 .table{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.88rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:480px){.bar{gap:8px}.bar strong{font-size:1.12rem}.bar button{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.bar{gap:8px}.bar strong{gap:8px}.bar img{width:24px;height:24px}.bar button{padding-inline:12px}}
